@@ -119,7 +119,7 @@ public class ConceptVisionColorLocator_Rectangle extends LinearOpMode
          *        "pixels" in the range of 2-4 are suitable for low res images.
          */
         ColorBlobLocatorProcessor colorLocator = new ColorBlobLocatorProcessor.Builder()
-                .setTargetColorRange(ColorRange.ARTIFACT_PURPLE)   // use a predefined color match
+//                .setTargetColorRange(ColorRange.ARTIFACT_PURPLE)   // use a predefined color match
                 .setContourMode(ColorBlobLocatorProcessor.ContourMode.EXTERNAL_ONLY)
                 .setRoi(ImageRegion.asUnityCenterCoordinates(-0.75, 0.75, 0.75, -0.75))
                 .setDrawContours(true)   // Show contours on the Stream Preview
@@ -188,9 +188,9 @@ public class ConceptVisionColorLocator_Rectangle extends LinearOpMode
              *   A blob's circularity is how circular it is based on the known area and arc length.
              *   A perfect circle has a circularity of 1.  All others are < 1
              */
-            ColorBlobLocatorProcessor.Util.filterByCriteria(
-                    ColorBlobLocatorProcessor.BlobCriteria.BY_CONTOUR_AREA,
-                    50, 20000, blobs);  // filter out very small blobs.
+//            ColorBlobLocatorProcessor.Util.filterByCriteria(
+//                    ColorBlobLocatorProcessor.BlobCriteria.BY_CONTOUR_AREA,
+//                    50, 20000, blobs);  // filter out very small blobs.
 
             /*
              * The list of Blobs can be sorted using the same Blob attributes as listed above.
@@ -203,13 +203,13 @@ public class ConceptVisionColorLocator_Rectangle extends LinearOpMode
             telemetry.addLine("Ctr:(X,Y)  Area Dens Aspect Arc  Circ");
 
             // Display the size (area) and center location for each Blob.
-            for(ColorBlobLocatorProcessor.Blob b : blobs)
-            {
-                RotatedRect boxFit = b.getBoxFit();
-                telemetry.addLine(String.format("(%3d,%3d) %5d %4.2f  %5.2f %3d %5.3f ",
-                        (int) boxFit.center.x, (int) boxFit.center.y, b.getContourArea(), b.getDensity(),
-                        b.getAspectRatio(), (int) b.getArcLength(), b.getCircularity()));
-            }
+//            for(ColorBlobLocatorProcessor.Blob b : blobs)
+//            {
+//                RotatedRect boxFit = b.getBoxFit();
+//                telemetry.addLine(String.format("(%3d,%3d) %5d %4.2f  %5.2f %3d %5.3f ",
+//                        (int) boxFit.center.x, (int) boxFit.center.y, b.getContourArea(), b.getDensity(),
+////                        b.getAspectRatio(), (int) b.getArcLength(), b.getCircularity()));
+//            }
 
             telemetry.update();
             sleep(100); // Match the telemetry update interval.

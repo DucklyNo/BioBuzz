@@ -29,9 +29,9 @@
 
 package org.firstinspires.ftc.robotcontroller.external.samples;
 
-import com.qualcomm.hardware.andymark.AndyMarkIMUOrientationOnRobot;
-import com.qualcomm.hardware.andymark.AndyMarkIMUOrientationOnRobot.I2cPortFacingDirection;
-import com.qualcomm.hardware.andymark.AndyMarkIMUOrientationOnRobot.LogoFacingDirection;
+//import com.qualcomm.hardware.andymark.AndyMarkIMUOrientationOnRobot;
+//import com.qualcomm.hardware.andymark.AndyMarkIMUOrientationOnRobot.I2cPortFacingDirection;
+//import com.qualcomm.hardware.andymark.AndyMarkIMUOrientationOnRobot.LogoFacingDirection;
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -107,18 +107,18 @@ public class SensorAndyMarkIMUOrthogonal extends LinearOpMode
         /* The next two lines define the IMU orientation.
          * To Do:  EDIT these two lines to match YOUR mounting configuration.
          */
-        LogoFacingDirection logoDirection = LogoFacingDirection.UP;
-        I2cPortFacingDirection i2cDirection = I2cPortFacingDirection.FORWARD;
-
-        AndyMarkIMUOrientationOnRobot orientationOnRobot = new AndyMarkIMUOrientationOnRobot(logoDirection, i2cDirection);
+//        LogoFacingDirection logoDirection = LogoFacingDirection.UP;
+//        I2cPortFacingDirection i2cDirection = I2cPortFacingDirection.FORWARD;
+//
+//        AndyMarkIMUOrientationOnRobot orientationOnRobot = new AndyMarkIMUOrientationOnRobot(logoDirection, i2cDirection);
 
         // Now initialize the AndyMark IMU with this mounting orientation.
         // Note: if you choose two conflicting directions, this initialization will cause a code exception.
-        imu.initialize(new IMU.Parameters(orientationOnRobot));
+//        imu.initialize(new IMU.Parameters(orientationOnRobot));
 
         // Loop and update the dashboard.
         while (!isStopRequested()) {
-            telemetry.addData("IMU orientation", "Logo=%s   I2C=%s\n ", logoDirection, i2cDirection);
+//            telemetry.addData("IMU orientation", "Logo=%s   I2C=%s\n ", logoDirection, i2cDirection);
 
             // Check to see if heading reset is requested.
             if (gamepad1.y) {

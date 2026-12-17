@@ -146,11 +146,11 @@ public class SensorOctoQuad extends LinearOpMode {
         //   2) by doing individual caching reads, but only reading each encoder value ONCE per cycle.
         //
         // Since method 2 is simplest, we will use it here.
-        posLeft  = octoquad.readSinglePosition_Caching(ODO_LEFT);
-        posRight = octoquad.readSinglePosition_Caching(ODO_RIGHT);
-        posPerp  = octoquad.readSinglePosition_Caching(ODO_PERP);
-        velLeft  = octoquad.readSingleVelocity_Caching(ODO_LEFT)  * 20;  // scale up to cps
-        velRight = octoquad.readSingleVelocity_Caching(ODO_RIGHT) * 20;  // scale up to cps
-        velPerp  = octoquad.readSingleVelocity_Caching(ODO_PERP)  * 20;  // scale up to cps
+//        posLeft  = octoquad.readSinglePosition_Caching(ODO_LEFT);
+//        posRight = octoquad.readSinglePosition_Caching(ODO_RIGHT);
+//        posPerp  = octoquad.readSinglePosition_Caching(ODO_PERP);
+//        velLeft  = octoquad.readSingleVelocity_Caching(ODO_LEFT)  * 20;  // scale up to cps
+//        velRight = octoquad.readSingleVelocity_Caching(ODO_RIGHT) * 20;  // scale up to cps
+//        velPerp  = octoquad.readSingleVelocity_Caching(ODO_PERP)  * 20;  // scale up to cps
     }
 }

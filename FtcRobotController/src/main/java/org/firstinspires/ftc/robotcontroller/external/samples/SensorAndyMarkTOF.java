@@ -32,7 +32,7 @@ THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
 package org.firstinspires.ftc.robotcontroller.external.samples;
 
-import com.qualcomm.hardware.andymark.AndyMarkTOF;
+//import com.qualcomm.hardware.andymark.AndyMarkTOF;
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -60,7 +60,7 @@ public class SensorAndyMarkTOF extends LinearOpMode {
 
         // you can also cast this to a AndyMarkTOF if you want to use added
         // methods associated with the AndyMarkTOF class.
-        AndyMarkTOF sensorTimeOfFlight = (AndyMarkTOF) sensorDistance;
+//        AndyMarkTOF sensorTimeOfFlight = (AndyMarkTOF) sensorDistance;
 
         telemetry.addData(">>", "Press start to continue");
         telemetry.update();
@@ -75,8 +75,8 @@ public class SensorAndyMarkTOF extends LinearOpMode {
             telemetry.addData("range", String.format("%.01f in", sensorDistance.getDistance(DistanceUnit.INCH)));
 
             // AndyMarkTOF specific methods.
-            telemetry.addData("ID", String.format("%x", sensorTimeOfFlight.getModelID()));
-            telemetry.addData("did time out", Boolean.toString(sensorTimeOfFlight.didTimeoutOccur()));
+//            telemetry.addData("ID", String.format("%x", sensorTimeOfFlight.getModelID()));
+//            telemetry.addData("did time out", Boolean.toString(sensorTimeOfFlight.didTimeoutOccur()));
 
             telemetry.update();
         }

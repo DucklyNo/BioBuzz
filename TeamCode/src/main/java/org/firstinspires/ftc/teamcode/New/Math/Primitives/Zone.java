@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.New.Primitives;
+package org.firstinspires.ftc.teamcode.New.Math.Primitives;
 
 import static org.firstinspires.ftc.teamcode.New.Math.Constants.eps;
 

@@ -60,10 +60,10 @@ public class ConceptBlackboard extends OpMode {
     @Override
     public void init() {
         // This gets us what is in the blackboard or the default if it isn't in there.
-        Object timesStarted = blackboard.getOrDefault(TIMES_STARTED_KEY, 0);
-        blackboard.put(TIMES_STARTED_KEY, (int) timesStarted + 1);
+//        Object timesStarted = blackboard.getOrDefault(TIMES_STARTED_KEY, 0);
+//        blackboard.put(TIMES_STARTED_KEY, (int) timesStarted + 1);
 
-        telemetry.addData("OpMode started times", blackboard.get(TIMES_STARTED_KEY));
+//        telemetry.addData("OpMode started times", blackboard.get(TIMES_STARTED_KEY));
     }
 
     /**
@@ -77,11 +77,11 @@ public class ConceptBlackboard extends OpMode {
      */
     @Override
     public void loop() {
-        if (gamepad1.left_bumper) {
-            blackboard.put(ALLIANCE_KEY, "RED");
-        } else if (gamepad1.right_bumper) {
-            blackboard.put(ALLIANCE_KEY, "BLUE");
-        }
-        telemetry.addData("Alliance", blackboard.get(ALLIANCE_KEY));
+//        if (gamepad1.left_bumper) {
+//            blackboard.put(ALLIANCE_KEY, "RED");
+//        } else if (gamepad1.right_bumper) {
+//            blackboard.put(ALLIANCE_KEY, "BLUE");
+//        }
+//        telemetry.addData("Alliance", blackboard.get(ALLIANCE_KEY));
     }
 }

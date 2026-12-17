@@ -81,7 +81,7 @@ public class SensorOctoQuadLocalization extends LinearOpMode
     boolean warn = false;
 
     // Data structure which will store the localizer data read from the OctoQuad
-    OctoQuad.LocalizerDataBlock localizer = new OctoQuad.LocalizerDataBlock();
+//    OctoQuad.LocalizerDataBlock localizer = new OctoQuad.LocalizerDataBlock();
 
     /*
      * Main OpMode function
@@ -100,20 +100,20 @@ public class SensorOctoQuadLocalization extends LinearOpMode
         // IMPORTANT: these parameter changes will not take effect until the localizer is reset!
         oq.setSingleEncoderDirection(DEADWHEEL_PORT_X, DEADWHEEL_X_DIR);
         oq.setSingleEncoderDirection(DEADWHEEL_PORT_Y, DEADWHEEL_Y_DIR);
-        oq.setLocalizerPortX(DEADWHEEL_PORT_X);
-        oq.setLocalizerPortY(DEADWHEEL_PORT_Y);
-        oq.setLocalizerCountsPerMM_X(X_TICKS_PER_MM);
-        oq.setLocalizerCountsPerMM_Y(Y_TICKS_PER_MM);
-        oq.setLocalizerTcpOffsetMM_X(TCP_OFFSET_X_MM);
-        oq.setLocalizerTcpOffsetMM_Y(TCP_OFFSET_Y_MM);
-        oq.setLocalizerImuHeadingScalar(IMU_SCALAR);
-        oq.setLocalizerVelocityIntervalMS(25);
+//        oq.setLocalizerPortX(DEADWHEEL_PORT_X);
+//        oq.setLocalizerPortY(DEADWHEEL_PORT_Y);
+//        oq.setLocalizerCountsPerMM_X(X_TICKS_PER_MM);
+//        oq.setLocalizerCountsPerMM_Y(Y_TICKS_PER_MM);
+//        oq.setLocalizerTcpOffsetMM_X(TCP_OFFSET_X_MM);
+//        oq.setLocalizerTcpOffsetMM_Y(TCP_OFFSET_Y_MM);
+//        oq.setLocalizerImuHeadingScalar(IMU_SCALAR);
+//        oq.setLocalizerVelocityIntervalMS(25);
         oq.setI2cRecoveryMode(OctoQuad.I2cRecoveryMode.MODE_1_PERIPH_RST_ON_FRAME_ERR);
 
         // Resetting the localizer will apply the parameters configured above.
         // This function will NOT block until calibration of the IMU is complete -
         // for that you need to look at the status returned by getLocalizerStatus()
-        oq.resetLocalizerAndCalibrateIMU();
+//        oq.resetLocalizerAndCalibrateIMU();
 
         /*
          * Init Loop
@@ -121,8 +121,8 @@ public class SensorOctoQuadLocalization extends LinearOpMode
         while (opModeInInit())
         {
             telemetry.addData("OQ Firmware Version", oq.getFirmwareVersionString());
-            telemetry.addData("Localizer Status", oq.getLocalizerStatus());
-            telemetry.addData("Heading Axis Detection", oq.getLocalizerHeadingAxisChoice());
+//            telemetry.addData("Localizer Status", oq.getLocalizerStatus());
+//            telemetry.addData("Heading Axis Detection", oq.getLocalizerHeadingAxisChoice());
             telemetry.addLine(" ");
 
             warnIfNotTuned();
@@ -136,17 +136,17 @@ public class SensorOctoQuadLocalization extends LinearOpMode
         /*
          * Don't proceed to the main loop until calibration is complete
          */
-        while (!isStopRequested() && (oq.getLocalizerStatus() != OctoQuad.LocalizerStatus.RUNNING))
-        {
-            telemetry.addLine("Waiting for IMU Calibration to complete\n");
-            telemetry.addData("Localizer Status", oq.getLocalizerStatus());
-            telemetry.update();
-            sleep(100);
-        }
+//        while (!isStopRequested() && (oq.getLocalizerStatus() != OctoQuad.LocalizerStatus.RUNNING))
+//        {
+//            telemetry.addLine("Waiting for IMU Calibration to complete\n");
+//            telemetry.addData("Localizer Status", oq.getLocalizerStatus());
+//            telemetry.update();
+//            sleep(100);
+//        }
 
         // Establish a starting position for the robot. This will be 0,0,0 by default so this line
         // is rather redundant, but you could change it to be anything you want
-        oq.setLocalizerPose(0, 0, 0);
+//        oq.setLocalizerPose(0, 0, 0);
 
         // Not required for localizer, but left in here since raw counts are displayed
         // on telemetry for debugging
@@ -158,13 +158,13 @@ public class SensorOctoQuadLocalization extends LinearOpMode
         while (opModeIsActive())
         {
             // Use the Gamepad A/Cross button to teleport to a new location and heading
-            if (gamepad1.crossWasPressed())
-            {
-                oq.setLocalizerPose(200, 200, (float)(Math.PI/2.0f));
-            }
+//            if (gamepad1.crossWasPressed())
+//            {
+//                oq.setLocalizerPose(200, 200, (float)(Math.PI/2.0f));
+//            }
 
             // Read updated data from the OctoQuad into the 'localizer' data structure
-            oq.readLocalizerData(localizer);
+//            oq.readLocalizerData(localizer);
 
             // #################################################################################
             // IMPORTANT! Check whether the received CRC for the data is correct. An incorrect
@@ -179,34 +179,34 @@ public class SensorOctoQuadLocalization extends LinearOpMode
             //  When the robot is pushed LEFT, the Y pod counts must increase in value
             //    Use the setSingleEncoderDirection() method to make any reversals.
             // #################################################################################
-            if (localizer.crcOk)
-            {
-                warnIfNotTuned();
-
-                // Display Robot position data
-                telemetry.addData("Localizer Status", localizer.localizerStatus);
-                telemetry.addData("Heading deg", "%.2f", localizer.heading_rad * RAD2DEG);
-                telemetry.addData("Rotation dps", "%.2f", localizer.velHeading_radS * RAD2DEG);
-                telemetry.addData("X Pos mm", localizer.posX_mm);
-                telemetry.addData("Y Pos mm", localizer.posY_mm);
-                telemetry.addData("X Vel mm/s", localizer.velX_mmS);
-                telemetry.addData("Y Vel mm/s", localizer.velY_mmS);
-                telemetry.addLine("\nPress Gamepad A (Cross) to teleport");
-
-                // #############################################################################
-                // IMPORTANT!!
-                //
-                // These two encoder status lines will slow the loop down,
-                // so they can be removed once the encoder direction has been verified.
-                // #############################################################################
-                telemetry.addData("\nRaw X Pod Counts", oq.readSinglePosition_Caching(DEADWHEEL_PORT_X));
-                telemetry.addData("Raw Y Pod Counts", oq.readSinglePosition_Caching(DEADWHEEL_PORT_Y));
-            }
-            else
-            {
-                badPackets++;
-                telemetry.addLine("Data CRC not valid");
-            }
+//            if (localizer.crcOk)
+//            {
+//                warnIfNotTuned();
+//
+//                // Display Robot position data
+//                telemetry.addData("Localizer Status", localizer.localizerStatus);
+//                telemetry.addData("Heading deg", "%.2f", localizer.heading_rad * RAD2DEG);
+//                telemetry.addData("Rotation dps", "%.2f", localizer.velHeading_radS * RAD2DEG);
+//                telemetry.addData("X Pos mm", localizer.posX_mm);
+//                telemetry.addData("Y Pos mm", localizer.posY_mm);
+//                telemetry.addData("X Vel mm/s", localizer.velX_mmS);
+//                telemetry.addData("Y Vel mm/s", localizer.velY_mmS);
+//                telemetry.addLine("\nPress Gamepad A (Cross) to teleport");
+//
+//                // #############################################################################
+//                // IMPORTANT!!
+//                //
+//                // These two encoder status lines will slow the loop down,
+//                // so they can be removed once the encoder direction has been verified.
+//                // #############################################################################
+//                telemetry.addData("\nRaw X Pod Counts", oq.readSinglePosition_Caching(DEADWHEEL_PORT_X));
+//                telemetry.addData("Raw Y Pod Counts", oq.readSinglePosition_Caching(DEADWHEEL_PORT_Y));
+//            }
+//            else
+//            {
+//                badPackets++;
+//                telemetry.addLine("Data CRC not valid");
+//            }
             totalPackets++;
 
             // Print some statistics about CRC validation

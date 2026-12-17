@@ -91,8 +91,8 @@ public class ConceptVisionColorSensor extends LinearOpMode
         PredominantColorProcessor colorSensor = new PredominantColorProcessor.Builder()
                 .setRoi(ImageRegion.asUnityCenterCoordinates(-0.1, 0.1, 0.1, -0.1))
                 .setSwatches(
-                        PredominantColorProcessor.Swatch.ARTIFACT_GREEN,
-                        PredominantColorProcessor.Swatch.ARTIFACT_PURPLE,
+//                        PredominantColorProcessor.Swatch.ARTIFACT_GREEN,
+//                        PredominantColorProcessor.Swatch.ARTIFACT_PURPLE,
                         PredominantColorProcessor.Swatch.RED,
                         PredominantColorProcessor.Swatch.BLUE,
                         PredominantColorProcessor.Swatch.YELLOW,
@@ -143,14 +143,14 @@ public class ConceptVisionColorSensor extends LinearOpMode
             PredominantColorProcessor.Result result = colorSensor.getAnalysis();
 
             // Display the Color Sensor result.
-            telemetry.addData("Best Match", result.closestSwatch);
-            telemetry.addLine(String.format("RGB   (%3d, %3d, %3d)",
-                                            result.RGB[0], result.RGB[1], result.RGB[2]));
-            telemetry.addLine(String.format("HSV   (%3d, %3d, %3d)",
-                                            result.HSV[0], result.HSV[1], result.HSV[2]));
-            telemetry.addLine(String.format("YCrCb (%3d, %3d, %3d)",
-                                            result.YCrCb[0], result.YCrCb[1], result.YCrCb[2]));
-            telemetry.update();
+//            telemetry.addData("Best Match", result.closestSwatch);
+//            telemetry.addLine(String.format("RGB   (%3d, %3d, %3d)",
+//                                            result.RGB[0], result.RGB[1], result.RGB[2]));
+//            telemetry.addLine(String.format("HSV   (%3d, %3d, %3d)",
+//                                            result.HSV[0], result.HSV[1], result.HSV[2]));
+//            telemetry.addLine(String.format("YCrCb (%3d, %3d, %3d)",
+//                                            result.YCrCb[0], result.YCrCb[1], result.YCrCb[2]));
+//            telemetry.update();
 
             sleep(20);
         }

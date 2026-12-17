@@ -1,4 +1,9 @@
 package org.firstinspires.ftc.teamcode.New.Operators;
 
-public enum Instincts {
+public enum Behaviour {
+    Manual,
+    TargetManual,
+    Instinct,
+    Neyro,
+    Test
 }

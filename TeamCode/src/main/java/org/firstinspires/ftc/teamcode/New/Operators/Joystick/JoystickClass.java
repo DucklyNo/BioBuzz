@@ -31,11 +31,19 @@ public class JoystickClass extends Thread implements Joystick {
         return isA_Button;
     }
 
+    public boolean isA_Button_Clicked(){
+        return false;
+    }
+
     @Override
     public boolean isB_Button() {
         switchButtonBool(gamepad.b, switchB, isB_Button, tBPressed);
 
         return isB_Button;
+    }
+
+    public boolean isB_Button_Clicked(){
+        return false;
     }
 
     @Override
@@ -45,11 +53,19 @@ public class JoystickClass extends Thread implements Joystick {
         return isX_Button;
     }
 
+    public boolean isX_Button_Clicked(){
+        return false;
+    }
+
     @Override
     public boolean isY_Button() {
         switchButtonBool(gamepad.y, switchY, isY_Button, tYPressed);
 
         return isY_Button;
+    }
+
+    public boolean isY_Button_Clicked(){
+        return false;
     }
 
     @Override
